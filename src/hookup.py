@@ -78,16 +78,9 @@ def get_entity_from_xml_record_entity(record, entity):
     
     :param record: The xml record entity
     :param entity: The specific entry that you want to get
-    :return: A list of the specific entry
+    :return: Values in document order, skipping empty elements.
     """
-    if len(record.metadata.find_all(entity)) > 0: # check if there is the entity
-        if len(record.metadata.find_all(entity)[0].contents) > 0: # check if there is some actual content for the entity
-            entity_list = [record.metadata.find_all(entity)[i].contents[0] for i in range(len(record.metadata.find_all(entity)))]
-        else: # if there no content for the entity, then return an empty list
-            entity_list = []
-    else: # if there is no entity, then return an empty list
-        entity_list = []    
-    return entity_list
+    return [element.contents[0] for element in record.metadata.find_all(entity) if element.contents]
 
 
 def get_deptcollection_from_xml_record_entity(record):
